@@ -2,6 +2,7 @@
   "name": "butterloop-race",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "description": "Dragon Pass: a single-player 3D racing game with twenty-three cars, six places and eight modes, for race.butterloop.com",
   "scripts": {

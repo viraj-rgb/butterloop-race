@@ -70,6 +70,8 @@ Developed and tested in Chrome on Windows. Reports from phones, Firefox, Safari 
 
 ## Credits and licences
 
+The code is under the [MIT licence](LICENSE). Models, textures, sounds, fonts and libraries by other people keep their own licences.
+
 Several car models are adapted from work by Daniel Zhabotinsky, Eric Chadwick (Darmstadt Graphics Group), Steven Samuel, Jorma Rysky, Dahie, XP_Frost and metallic_roughness under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Textures and skies are from [Poly Haven](https://polyhaven.com), music and effects from OpenGameArt and Freesound (CC0). The full list, with every source and change, is in [CREDITS.md](CREDITS.md) and [CREDITS-audio.md](CREDITS-audio.md).
 
 There are no real car makers, logos or sponsors in the game.
