@@ -1,0 +1,123 @@
+/* Leaderboards, ghosts and shared laps. Same sheets, rules and type as the rest of the programme. */
+
+.dp-field { width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 0; background: #fff; color: #12110e; box-shadow: inset 0 0 0 2px var(--ink); font: 650 18px/1 var(--text); outline: none; -webkit-user-select: text; user-select: text; }
+.dp-field:focus { box-shadow: inset 0 0 0 3px var(--acc); }
+.dp-ui .dp-field::selection { background: var(--acc); color: var(--on-acc); }
+.dp-copy { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dp-copy__field { width: 260px; min-height: 44px; font: 500 14px/1 var(--mono); }
+.dp-namef { display: grid; gap: 8px; margin: 10px 0 4px; }
+.dp-namef__row { display: flex; gap: 8px; }
+.dp-namef__row .dp-field { flex: 1 1 180px; max-width: 320px; min-width: 0; }
+.dp-namef__row .dp-btn { flex: none; }
+.dp-namef__fault { font: 650 14px/1.3 var(--text); color: #9c1209; }
+.dp-namef__fault:empty { display: none; }
+
+/* Results: the leaderboard strip. */
+.dp-post { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 18px; padding: 12px 14px; margin-bottom: 14px; background: var(--bone-2); box-shadow: inset 6px 0 0 var(--acc); padding-left: 22px; }
+.dp-post__k { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+.dp-post__text { font: 550 16px/1.35 var(--text); max-width: 46ch; }
+.dp-post__text.is-rank { font: 900 34px/0.95 var(--display); text-transform: uppercase; color: var(--acc-ink); }
+.dp-post__row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.dp-post .dp-namef { grid-column: 1 / -1; }
+.dp-post .dp-namef:not([hidden]) + .dp-post__row { grid-column: 1 / -1; justify-content: flex-start; margin-top: 6px; }
+.dp-post .dp-btn { min-height: 44px; font-size: 18px; padding: 0 16px; }
+
+/* Records: laps that can be sent. */
+.dp-share { margin-top: 22px; }
+.dp-share .dp-btn { min-height: 38px; font-size: 16px; padding: 0 14px; }
+.dp-share .dp-copy { justify-content: flex-end; }
+
+/* Boards. */
+.dp-boards__filters { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1.15fr) minmax(0, 0.8fr); gap: 12px; margin-bottom: 14px; }
+.dp-boards__filter { display: grid; gap: 5px; align-content: end; }
+.dp-boards__filter .dp-choice { min-width: 0; width: 100%; grid-template-columns: 34px minmax(0, 1fr) 34px; }
+.dp-boards__filter .dp-choice__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+.dp-boards__body.is-old { opacity: 0.4; transition: opacity 0.12s; }
+.dp-boards__top { display: flex; align-items: baseline; }
+.dp-boards__count { margin-left: auto; font: 600 14px/1 var(--text); color: var(--ink-3); }
+.dp-boards__body .dp-table th, .dp-boards__body .dp-table td { padding-top: 6px; padding-bottom: 6px; }
+.dp-boards__body thead th { position: sticky; top: 0; background: var(--bone); z-index: 1; }
+.dp-boards__body .dp-table__name { max-width: 100%; }
+.dp-table .dp-boards__cond { color: var(--ink-3); font-size: 14px; padding-left: 18px; }
+.dp-table tr.is-me .dp-boards__cond { color: var(--bone-3); }
+.dp-boards__race { min-height: 36px; min-width: 92px; padding: 0 14px; font-size: 16px; box-shadow: inset 0 0 0 1px var(--rule-2); }
+.dp-table tr.is-me .dp-boards__race { color: inherit; }
+.dp-boards__race:focus, .dp-boards__race:hover { background: var(--acc); color: var(--on-acc); box-shadow: none; }
+.dp-table tr.is-me .dp-boards__race:not(:focus, :hover) { box-shadow: inset 0 0 0 1px rgba(237, 231, 219, 0.4); }
+.dp-boards__gap td { height: 16px; padding: 0 !important; background: repeating-linear-gradient(90deg, var(--rule-2) 0 6px, transparent 6px 12px) 0 50% / 100% 2px no-repeat; border: 0 !important; }
+
+/* A shared lap. */
+.dp-screen--link { overflow: hidden; }
+.dp-link__art, .dp-link__pic { position: absolute; inset: 0; }
+.dp-link__art { left: calc(var(--sheet-w) * 0.9); z-index: 0; }
+.dp-link__pic { aspect-ratio: auto; height: auto; }
+.dp-link__pic img { width: 100%; height: 100%; object-fit: cover; }
+.dp-sheet--link { z-index: 1; }
+.dp-link__time { font: 900 clamp(64px, min(7vw, 15vh), 132px)/0.86 var(--display); color: var(--acc-ink); letter-spacing: -0.01em; margin-bottom: clamp(10px, 2.4vh, 24px); }
+
+/* Settings. */
+.dp-online__side { display: inline-flex; align-items: center; gap: 14px; }
+.dp-online__name { font: 700 17px/1 var(--text); }
+.dp-online__off { margin-top: 12px; }
+
+@media (max-height: 520px) {
+  .dp-boards__filters { margin-bottom: 6px; gap: 8px; }
+  .dp-boards__filter .dp-cap { display: none; }
+  .dp-post { padding-top: 8px; padding-bottom: 8px; margin-bottom: 8px; }
+  .dp-post__text { font-size: 14px; }
+  .dp-post__text.is-rank { font-size: 26px; }
+  .dp-post .dp-btn { min-height: 38px; }
+  .dp-field { min-height: 40px; font-size: 16px; }
+  .dp-link__time { font-size: clamp(40px, 16vh, 64px); margin-bottom: 6px; }
+}
+@media (orientation: portrait) {
+  .dp-link__art { left: 0; bottom: 45vh; }
+  .dp-post { grid-template-columns: 1fr; row-gap: 8px; }
+  .dp-post__row { justify-content: flex-start; }
+  .dp-namef__row { flex-wrap: wrap; }
+  .dp-namef__row .dp-field { flex-basis: 100%; max-width: none; }
+}
+@media (max-width: 480px) { .dp-boards__filter .dp-choice { grid-template-columns: 30px minmax(0, 1fr) 30px; font-size: 15px; } .dp-boards__filter .dp-choice__value { padding: 0 2px; } }
+@media (max-width: 760px) {
+  .dp-boards__filters { grid-template-columns: 1fr 1fr; }
+  .dp-boards__cond { display: none; }
+  .dp-boards__body .dp-table { font-size: 14px; }
+  .dp-boards__race { min-width: 0; padding: 0 10px; }
+}
+
+/* The menu has one line more since the leaderboards came: keep its foot on the page. */
+@media (min-height: 521px) { .dp-sheet--menu .dp-menu .dp-item { font-size: clamp(28px, min(3vw, 4.7vh), 60px); } .dp-sheet--menu .dp-menu { margin-bottom: clamp(8px, 2vh, 40px); } }
+
+/* Live rooms: the way in, and the room. */
+.dp-sheet--room .dp-row { min-height: 44px; padding: 3px 0; }
+.dp-room__way { margin: 18px 0 22px; }
+.dp-room__way .dp-btn { width: 100%; max-width: 420px; justify-content: space-between; }
+.dp-room__join { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.dp-room__code { flex: 0 1 220px !important; font: 900 30px/1 var(--display); letter-spacing: 0.18em; text-transform: uppercase; }
+.dp-room__code::placeholder { color: rgba(18, 17, 14, 0.28); }
+.dp-room__fault { min-height: 1.4em; margin-top: 10px; font: 600 15px/1.4 var(--text); }
+.dp-btn--small { min-height: 38px; padding: 0 14px; font-size: 16px; }
+.dp-sheet--room .dp-room__title { letter-spacing: 0.12em; margin-bottom: 4px; }
+.dp-room__share { margin-bottom: 14px; }
+.dp-room__share .dp-btn { min-height: 42px; font-size: 17px; }
+.dp-room__list { list-style: none; margin: 0 0 12px; padding: 0; border-top: 2px solid var(--ink); }
+.dp-room__who { display: grid; grid-template-columns: 14px minmax(0, auto) minmax(0, 1fr) auto auto; align-items: center; column-gap: 12px; min-height: 44px; padding: 4px 10px 4px 8px; border-bottom: 1px solid var(--rule); font: 600 16px/1.2 var(--text); }
+.dp-room__name { font: 800 21px/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dp-room__car { color: var(--ink-3); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dp-room__last { font: 500 14px/1 var(--mono); color: var(--ink-3); }
+.dp-room__note { min-width: 88px; text-align: right; font-size: 14px; color: var(--ink-3); }
+.dp-room__who.is-ready .dp-room__note { color: var(--acc-ink); font-weight: 750; }
+.dp-room__who.is-me { background: var(--bone-2); box-shadow: inset 4px 0 0 var(--acc); }
+.dp-room__who.is-gone { opacity: 0.5; }
+.dp-room__empty { padding: 12px 8px; color: var(--ink-3); font: 500 15px/1.3 var(--text); border-bottom: 1px solid var(--rule); }
+.dp-sheet--room .dp-sheet__foot { flex-wrap: wrap; }
+.dp-room__status { flex: 1 0 100%; min-height: 1.35em; font: 600 16px/1.35 var(--text); }
+.dp-btn:disabled { opacity: 0.4; cursor: default; }
+.dp-choice:disabled { opacity: 0.5; cursor: default; }
+@media (max-height: 520px), (max-width: 760px) {
+  .dp-room__who { min-height: 34px; column-gap: 8px; }
+  .dp-room__name { font-size: 17px; }
+  .dp-room__car { display: none; }
+  .dp-room__last { grid-column: 3; text-align: right; }
+  .dp-room__way { margin: 10px 0 12px; }
+}

@@ -1,0 +1,34 @@
+/* The race display: shared values, corners and plain pieces. Each part has its own file next to it.
+   Everything is sized in em from one number, so the whole display scales with the window. */
+.rh {
+  --ink: #0b0c0f; --white: #f6f2e9; --dim: rgba(246, 242, 233, .62); --faint: rgba(246, 242, 233, .16); --line: rgba(246, 242, 233, .1);
+  --red: #ff4632; --amber: #ffb02e; --boost: #3ddcff;
+  /* Pace colours. Nothing else in the display may use them. */
+  --best: #b872ff; --own: #2fdc8b; --slow: #ffcb3d;
+  --gain: #2fdc8b; --loss: #ff5a47;
+  /* Dark glass without a blur: denser towards the edge of the screen it hangs on. */
+  --glass-l: linear-gradient(90deg, rgba(11, 12, 15, .88), rgba(11, 12, 15, .66)); --glass-r: linear-gradient(270deg, rgba(11, 12, 15, .88), rgba(11, 12, 15, .66));
+  --cut: 12deg; --out: cubic-bezier(.2, .8, .2, 1);
+  --hl: max(2em, env(safe-area-inset-left)); --hr: max(2em, env(safe-area-inset-right)); --ht: max(1.7em, env(safe-area-inset-top)); --hb: max(1.7em, env(safe-area-inset-bottom));
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none;
+  font: 500 clamp(10px, min(.9vw, 1.6vh), 34px)/1 var(--text, Geist, sans-serif); color: var(--white); visibility: hidden;
+}
+.dp-show-hud .rh { visibility: visible; }
+/* Two still shades keep light text readable over snow, noon sky and wet neon. */
+.rh::before, .rh::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; }
+.rh::before { top: 0; height: 22%; background: linear-gradient(rgba(8, 9, 12, .5), rgba(8, 9, 12, 0)); }
+.rh::after { bottom: 0; height: 30%; background: linear-gradient(rgba(8, 9, 12, 0), rgba(8, 9, 12, .55)); z-index: 0; }
+
+.rh > * { position: absolute; z-index: 1; contain: layout style; }
+.rh-tl { left: var(--hl); top: var(--ht); }
+.rh-tr { right: var(--hr); top: var(--ht); }
+.rh-tc { left: 50%; top: var(--ht); transform: translateX(-50%); }
+.rh-bl { left: var(--hl); bottom: var(--hb); }
+.rh-br { right: var(--hr); bottom: var(--hb); }
+.rh-mid { inset: 0; }
+
+.rh-num { display: inline-flex; font-family: var(--display, 'Big Shoulders'), 'Arial Narrow', sans-serif; font-weight: 800; line-height: .8; white-space: pre; }
+.rh-num__c { flex: none; width: .5em; text-align: center; }
+.rh-num__c.is-mark { width: .25em; } .rh-num__c.is-none { width: 0; }
+/* The only small label style. */
+.rh-cap { font: 600 .72em/1 var(--text, Geist), sans-serif; color: var(--dim); }

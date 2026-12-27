@@ -1,0 +1,129 @@
+/* Drag strip display: the light tree, the rev band and the time slips, in the style of the rest of the race display. */
+
+.rh-drag { inset: 0; }
+.rh-drag[hidden] { display: none; }
+.rh-drag > div { position: absolute; }
+
+/* Match, top left -------------------------------------------------------------- */
+.rh-drag__tl { left: var(--hl); top: var(--ht); width: 15em; }
+.rh-dmatch { display: grid; gap: .16em; }
+.rh-dmatch__run { justify-self: start; margin: 0 0 .3em .3em; padding: .5em 1em .42em; background: var(--acc); color: var(--on-acc, #fff); transform: skewX(calc(-1 * var(--cut))); }
+.rh-dmatch__runt { display: block; transform: skewX(var(--cut)); font: 800 1.7em/.8 var(--display); }
+.rh-dmatch__row { display: grid; grid-template-columns: .25em 1fr auto; align-items: center; gap: .7em; height: 1.95em; padding: 0 .8em 0 0; background: var(--glass-l); }
+.rh-dmatch__row.is-me { background: var(--white); color: var(--ink); }
+.rh-dmatch__car { height: 100%; }
+.rh-dmatch__name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 .98em/1.2 var(--text); }
+.rh-dmatch__wins { display: flex; gap: .22em; }
+.rh-dmatch__pip { width: 1em; height: .62em; transform: skewX(calc(-1 * var(--cut))); background: currentColor; opacity: .22; }
+.rh-dmatch__pip.is-won { opacity: 1; }
+.rh-dmatch__row.is-me .rh-dmatch__pip.is-won { background: var(--acc); }
+
+/* Time slips, top right --------------------------------------------------------- */
+.rh-drag__tr { right: var(--hr); top: var(--ht); width: 18em; }
+.rh-dslip { padding: .15em 0 .5em; background: var(--glass-r); }
+.rh-dslip__head { display: flex; justify-content: space-between; margin: 0 .9em; padding: .62em 0 .5em; box-shadow: inset 0 -1px 0 var(--faint); }
+.rh-dslip__who { max-width: 8em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 .92em/1.15 var(--text); color: var(--dim); }
+.rh-dslip__who.is-me { color: var(--white); }
+.rh-dslip__row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 1.95em; margin: 0 .9em; }
+.rh-dslip__v { font-size: 1.5em; justify-self: start; }
+.rh-dslip__v:last-child { justify-self: end; }
+.rh-dslip__v.is-best { color: var(--own); }
+
+/* Who is ahead, top middle ------------------------------------------------------- */
+.rh-drag__top { left: 50%; top: calc(var(--ht) + .3em); width: 30em; transform: translateX(-50%); }
+.rh-dlane { display: grid; justify-items: center; gap: .7em; }
+.rh-dlane__road { position: relative; display: grid; gap: .28em; width: 100%; padding-right: .7em; }
+.rh-dlane__road::after { content: ''; position: absolute; right: 0; top: -.2em; bottom: -.2em; width: .5em; background: conic-gradient(var(--white) 25%, var(--ink) 0 50%, var(--white) 0 75%, var(--ink) 0) 0 0 / .5em .5em; }
+.rh-dlane__line { position: relative; height: .42em; background: rgba(11, 12, 15, .62); box-shadow: inset 0 0 0 1px var(--line); overflow: visible; }
+.rh-dlane__car { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.rh-dlane__car::before { content: ''; position: absolute; right: 100%; top: -.12em; width: 1.7em; height: .66em; background: var(--car, var(--white)); box-shadow: 0 0 0 1px rgba(246, 242, 233, .55); transform: skewX(calc(-1 * var(--cut))); }
+.rh-dlane__car.is-me::before { box-shadow: 0 0 0 2px var(--white); }
+.rh-dlane__mark { position: absolute; top: -.18em; bottom: -.18em; width: 1px; background: rgba(246, 242, 233, .5); z-index: 1; }
+.rh-dlane__gap { font-size: 2.1em; }
+.rh-dlane__gap.is-ahead { color: var(--gain); }
+.rh-dlane__gap.is-behind { color: var(--loss); }
+
+/* The light tree, left of the car ---------------------------------------------------- */
+.rh-dtree { left: 27%; top: 14%; display: grid; gap: .34em; padding: .8em .7em .7em; opacity: 0; transition: opacity .3s; }
+.rh-dtree::before { content: ''; position: absolute; left: 50%; top: 0; bottom: -7em; width: 1.5em; margin-left: -.75em; background: linear-gradient(90deg, #26282d, #101114 38%, #08090b); box-shadow: inset 1px 0 0 rgba(255, 255, 255, .16); -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.rh-dtree.is-on { opacity: 1; transition-duration: .12s; }
+.rh-dtree__pair { position: relative; display: flex; justify-content: center; gap: 1.5em; }
+.rh-dtree__pair--stage { margin-bottom: .5em; }
+.rh-lamp { position: relative; width: 2.5em; height: 2.5em; border-radius: 50%; background: radial-gradient(circle at 36% 28%, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 34%), radial-gradient(circle, var(--off) 58%, #050607 72%); box-shadow: 0 0 0 .16em #17191d, 0 0 0 .22em rgba(255, 255, 255, .12); }
+.rh-lamp--pre, .rh-lamp--stage { width: .95em; height: .95em; margin: 0 .78em; --off: #35321f; --lit: #ffe9a6; }
+.rh-lamp--amber { --off: #3a2809; --lit: #ffae1f; }
+.rh-lamp--green { --off: #0e2c17; --lit: #35f27a; }
+.rh-lamp--red { --off: #360f0b; --lit: #ff3320; }
+.rh-lamp::after { content: ''; position: absolute; inset: -65%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--lit) 62%, transparent) 22%, transparent 66%); opacity: 0; }
+.rh-lamp.is-lit { background: radial-gradient(circle at 50% 46%, #fff 0 14%, var(--lit) 48%, var(--lit)); }
+.rh-lamp.is-lit::after { opacity: 1; }
+
+/* Moments keep clear of the lane strip. */
+.rh-drag__mid { left: 50%; top: 21%; width: 0; display: flex; flex-direction: column; align-items: center; gap: .6em; }
+.rh-drag__mid > * { position: static; flex: none; transform: none; }
+
+/* What to do now, and the rev band, bottom middle -------------------------------------- */
+.rh-drag__low { left: 50%; bottom: var(--hb); width: min(58em, 92vw); transform: translateX(-50%); display: grid; justify-items: center; gap: .7em; }
+.rh-dsay { display: grid; justify-items: center; gap: .5em; padding: .55em 1.2em .6em; background: rgba(11, 12, 15, .8); clip-path: polygon(.5em 0, 100% 0, calc(100% - .5em) 100%, 0 100%); opacity: 0; }
+.rh-dsay.is-on { opacity: 1; }
+.rh-dsay__text { font: 600 1.25em/1.1 var(--text); white-space: nowrap; }
+.rh-dsay__heat { display: none; width: 16em; }
+.rh-dsay__heat.is-on { display: block; }
+.rh-dsay__heat .rh-dboost__fill { background: linear-gradient(90deg, var(--amber), var(--red)); }
+.rh-drag__grade { position: absolute; bottom: calc(100% + .3em); padding: .22em .7em .2em; background: rgba(11, 12, 15, .86); font: 800 1.9em/.95 var(--display); opacity: 0; clip-path: polygon(.3em 0, 100% 0, calc(100% - .3em) 100%, 0 100%); }
+.rh-drag__grade[data-kind='perfect'] { background: var(--gain); color: #06210f; }
+.rh-drag__grade[data-kind='good'] { color: var(--gain); }
+.rh-drag__grade[data-kind='early'], .rh-drag__grade[data-kind='over'] { color: var(--loss); }
+
+.rh-drev { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.6em; width: 100%; padding: .9em 1.8em .8em; background: linear-gradient(90deg, rgba(11, 12, 15, 0), rgba(11, 12, 15, .78) 9%, rgba(11, 12, 15, .78) 91%, rgba(11, 12, 15, 0)); }
+.rh-drev__gear { display: grid; place-items: center; width: 4.6em; height: 5.6em; background: var(--white); color: var(--ink); transform: skewX(calc(-1 * var(--cut))); }
+.rh-drev__gearn { font: 800 5.6em/.8 var(--display); transform: skewX(var(--cut)); }
+.rh-drev.is-shift .rh-drev__gear { background: var(--gain); }
+.rh-drev__dial { display: grid; gap: .45em; min-width: 0; }
+.rh-drev__band { display: block; width: 100%; height: 6.4em; }
+.rh-dboost { display: grid; grid-template-columns: auto 1fr 6.5em; align-items: center; gap: .8em; }
+.rh-dboost__track { position: relative; height: .5em; background: var(--faint); overflow: hidden; transform: skewX(calc(-1 * var(--cut))); }
+.rh-dboost__fill { position: absolute; inset: 0; background: var(--boost); transform-origin: left; transform: scaleX(0); }
+.rh-dboost__state { font: 600 .82em/1 var(--text); color: var(--dim); text-align: right; white-space: nowrap; }
+.rh-dboost.is-ready .rh-dboost__state { color: var(--boost); }
+.rh-dboost.is-on .rh-dboost__fill { background: var(--white); }
+.rh-drev__num { display: grid; justify-items: end; gap: .6em; min-width: 8.6em; }
+.rh-drev__speed { font-size: 5.6em; }
+
+/* Touch: thumbs own the lower corners, the system buttons the top right. */
+.dp-ui[data-device='touch'] .rh-drag__tr { top: calc(var(--ht) + 50px); width: 16em; }
+.dp-ui[data-device='touch'] .rh-drag__low { width: min(46em, 46vw); }
+.dp-ui[data-device='touch'] .rh-drag__top { width: 22em; }
+.dp-ui[data-device='touch'] .rh-drev { gap: .8em; padding: .6em .8em; }
+.dp-ui[data-device='touch'] .rh-drev__band { height: 5.2em; }
+.dp-ui[data-device='touch'] .rh-drev__gear { width: 3.2em; height: 4em; }
+.dp-ui[data-device='touch'] .rh-drev__gearn { font-size: 3.9em; }
+.dp-ui[data-device='touch'] .rh-drev__num { min-width: 5.8em; }
+.dp-ui[data-device='touch'] .rh-drev__speed { font-size: 3.8em; }
+
+@media (max-height: 520px) {
+  .rh-dtree { left: 24%; top: 10%; font-size: .86em; }
+  .rh-drag__mid { top: 25%; }
+  /* The strip needs only a nudge of steering, so the pads give way to the rev counter. */
+  .dp-touch.is-strip .dp-touch__steer { width: 24vw; }
+}
+@media (orientation: portrait) {
+  .rh-drag__top, .dp-ui[data-device='touch'] .rh-drag__top { top: calc(var(--ht) + 13em); width: 70vw; }
+  .rh-dtree { left: 50%; top: calc(var(--ht) + 21em); transform: translateX(-50%); }
+  .rh-drag__mid { top: calc(var(--ht) + 21em); }
+  .dp-ui[data-device='touch'] .rh-drag__low { width: calc(100vw - 2 * var(--hl)); bottom: calc(var(--hb) + 230px); }
+}
+
+/* Results: one printed slip per run ------------------------------------------------------ */
+.dp-tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.dp-ticketslip { background: var(--bone-2); box-shadow: inset 0 3px 0 var(--ink-3), 0 1px 0 var(--rule); padding: 10px 12px 8px; }
+.dp-ticketslip.is-won { box-shadow: inset 0 3px 0 var(--acc), 0 1px 0 var(--rule); }
+.dp-ticketslip__head { display: flex; justify-content: space-between; align-items: baseline; font: 800 21px/1.1 var(--display); text-transform: uppercase; }
+.dp-ticketslip__won { font-size: 17px; color: var(--ink-3); }
+.dp-ticketslip.is-won .dp-ticketslip__won { color: var(--acc-ink); }
+.dp-ticketslip .dp-table th, .dp-ticketslip .dp-table td { padding: 3px 0; font-size: 14px; white-space: nowrap; }
+.dp-ticketslip .dp-table th[scope='row'] { font-weight: 500; color: var(--ink-3); }
+.dp-ticketslip .dp-table td.n, .dp-ticketslip .dp-table th.n { padding-left: 12px; }
+.dp-ticketslip .dp-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+.dp-ticketslip__et :is(td, th) { font-weight: 800; }
+.dp-ticketslip__et td { font-size: 17px !important; }

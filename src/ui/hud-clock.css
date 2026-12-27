@@ -1,0 +1,54 @@
+/* Lap time, sectors, last and best, top right. Right-aligned tiles of dark glass, cut on the slant and hung from their top right corner. */
+/* As wide as its widest line, 16em at least: a long caption during a hold widens the time and the sectors together. */
+.rh-clock { display: flex; flex-direction: column; align-items: flex-end; gap: .14em; width: max-content; min-width: 16em; }
+.rh-clock[hidden], .rh-clock [hidden] { display: none !important; }
+
+.rh-clock__tile { position: relative; isolation: isolate; }
+.rh-clock__tile::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass-r); transform: skewX(calc(-1 * var(--cut))); transform-origin: 100% 0; }
+
+/* The running time: minutes and seconds large, thousandths smaller and dimmer. */
+.rh-clock__main { display: flex; align-items: flex-end; justify-content: space-between; align-self: stretch; height: 4.3em; padding: 0 1.05em .62em 1.4em; }
+.rh-clock__main::after {
+  content: ''; position: absolute; left: .7em; top: 0; bottom: 0; width: .26em; background: var(--pc, transparent);
+  transform: skewX(calc(-1 * var(--cut))); transform-origin: 0 0;
+}
+.rh-clock__cap { align-self: flex-start; margin: .8em .9em 0 0; font-size: max(11px, .74em); letter-spacing: .02em; white-space: nowrap; }
+.rh-clock__time { display: flex; align-items: flex-end; color: var(--tc, var(--white)); }
+.rh-clock__big { font-size: 3.62em; }
+.rh-clock__frac { font-size: 2.04em; margin-left: .02em; opacity: .62; }
+.rh-clock__main[data-pace='best'] { --pc: var(--best); --tc: var(--best); }
+.rh-clock__main[data-pace='own'] { --pc: var(--own); --tc: var(--own); }
+.rh-clock__main[data-pace='slow'] { --pc: var(--slow); --tc: var(--slow); }
+.rh-clock__main[data-pace]:not([data-pace='run']) .rh-clock__frac { opacity: 1; }
+
+/* Sectors: three slanted bars, the time of each under it. */
+.rh-clock__secs { display: flex; gap: .34em; align-self: stretch; padding: .58em .95em .52em 1.25em; }
+.rh-clock__sec { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .4em; min-width: 0; }
+.rh-clock__sbar { position: relative; align-self: stretch; height: .4em; overflow: hidden; background: rgba(246, 242, 233, .16); transform: skewX(calc(-1 * var(--cut))); }
+.rh-clock__sfill { position: absolute; inset: 0; background: var(--sc, var(--white)); transform-origin: 0 50%; transform: scaleX(0); }
+.rh-clock__st { font-size: 1.16em; height: .8em; color: rgba(246, 242, 233, .86); }
+.rh-clock__sec[data-state='off'] .rh-clock__st, .rh-clock__sec[data-state='run'] .rh-clock__st { color: rgba(246, 242, 233, .3); }
+.rh-clock__sec[data-state='best'] { --sc: var(--best); }
+.rh-clock__sec[data-state='own'] { --sc: var(--own); }
+.rh-clock__sec[data-state='slow'] { --sc: var(--slow); }
+.rh-clock__sec[data-state='none'] { --sc: rgba(246, 242, 233, .78); }
+.rh-clock__sec[data-sign='gain'] .rh-clock__st { color: var(--gain); }
+.rh-clock__sec[data-sign='loss'] .rh-clock__st { color: var(--loss); }
+
+/* Last and best: narrower rows, times flush right under the clock. */
+.rh-clock__row { display: flex; align-items: center; justify-content: flex-end; width: 12.6em; height: 1.76em; padding: 0 1.05em 0 1.3em; }
+.rh-clock__rcap { margin: 0 .7em 0 0; font-size: max(11px, .74em); }
+.rh-clock__rt { font-size: 1.3em; min-width: 3.5em; justify-content: flex-end; }
+.rh-clock__rd { font-size: 1.08em; margin-right: .9em; }
+.rh-clock__row[data-sign='gain'] .rh-clock__rd { color: var(--gain); }
+.rh-clock__row[data-sign='loss'] .rh-clock__rd { color: var(--loss); }
+.rh-clock__row[data-pace='best'] .rh-clock__rt { color: var(--best); }
+.rh-clock__row[data-pace='own'] .rh-clock__rt { color: var(--own); }
+.rh-clock__row[data-pace='slow'] .rh-clock__rt { color: var(--slow); }
+
+/* Phones: the system buttons own the corner, so the clock hangs lower; sector times go. */
+.rh-clock.is-touch { margin-top: 56px; }
+.rh-clock.is-touch .rh-clock__st, .rh-clock.is-touch .rh-clock__cap { display: none; }
+.rh-clock.is-touch .rh-clock__main { justify-content: flex-end; }
+.rh-clock.is-touch .rh-clock__secs { padding-top: .5em; padding-bottom: .5em; }
+@media (max-height: 520px) { .rh-clock.is-touch .rh-clock__row { display: none; } }

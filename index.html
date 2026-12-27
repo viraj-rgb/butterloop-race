@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Dragon Pass: twenty-three cars, six places, eight ways to race</title>
+  <meta name="description" content="Street races, drift battles, monster trucks, desert rally, Grand Prix and time trials. Twenty-three cars across a mountain pass, a neon harbour, a race circuit, a red desert and a clay stadium. Free, in your browser." />
+  <meta name="theme-color" content="#15130f" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dragon Pass" />
+  <meta property="og:description" content="Twenty-three cars, six places, eight ways to race. Free, in your browser." />
+  <meta property="og:url" content="https://race.butterloop.com/" />
+  <meta property="og:image" content="https://race.butterloop.com/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://race.butterloop.com/" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon-180.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/fonts/big-shoulders-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    html, body { margin: 0; height: 100%; background: #15130f; overflow: hidden; overscroll-behavior: none; }
+    #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    #sorry { position: fixed; inset: 0; z-index: 30; display: grid; place-content: center; padding: 24px; background: #ede7db; color: #15130f; border-left: 12px solid #c8261b; font: 17px/1.5 system-ui, sans-serif; }
+    #sorry[hidden] { display: none; }
+    #sorry h1 { font-size: 28px; line-height: 1.15; margin: 0 0 12px; } #sorry p { margin: 0; max-width: 46ch; }
+  </style>
+</head>
+<body>
+  <canvas id="view" aria-label="Dragon Pass race view"></canvas>
+  <div id="app"></div>
+  <div id="sorry" role="alert" hidden><h1></h1><p></p></div>
+  <noscript><p style="position:fixed;inset:0;z-index:40;margin:0;padding:24px;background:#ede7db;color:#15130f;font:17px/1.5 system-ui,sans-serif">Dragon Pass is a 3D game and needs JavaScript. Turn it on and reload this page.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

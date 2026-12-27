@@ -1,0 +1,67 @@
+/* Place, lap and standings, top left. Tiles of dark glass cut on the slant; the place flag is the only thing in the place colour. */
+.rh-tower { position: relative; width: 15em; }
+.rh-tower[hidden], .rh-tower [hidden] { display: none !important; }
+
+/* A tile carries its slanted glass in ::before, so the text inside stays upright. */
+.rh-tower__tile { position: relative; isolation: isolate; }
+.rh-tower__tile::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass-l); transform: skewX(calc(-1 * var(--cut))); transform-origin: 0 100%; }
+
+.rh-tower__head { display: flex; gap: .34em; width: max-content; min-width: 100%; height: 4.6em; }
+
+/* The place: a big number that rolls, the ordinal and the field beside it. */
+.rh-tower__flag { flex: none; display: flex; align-items: flex-end; width: 6.3em; padding: 0 0 .66em 1.05em; color: var(--on-acc, #fff); }
+.rh-tower__flag::before { background: var(--acc); }
+.rh-tower__roll { position: relative; display: block; overflow: hidden; height: 3.4em; width: 2.3em; }
+.rh-tower__big { position: absolute; right: 0; bottom: 0; font-size: 4.25em; line-height: .8; will-change: transform; }
+.rh-tower__big.is-back { opacity: 0; }
+.rh-tower__side { display: flex; flex-direction: column; justify-content: space-between; height: 3em; margin: 0 0 .02em .32em; }
+.rh-tower__suffix { font: 700 1.02em/1 var(--text, Geist), sans-serif; letter-spacing: .01em; }
+.rh-tower__of { font-size: 1.62em; opacity: .86; }
+
+/* The lap strip: "Lap 2/3" and one bar per lap under it. */
+.rh-tower__lap { flex: 1; min-width: 7.4em; padding: .84em 1.1em 0 1.15em; }
+.rh-tower__cap { margin: 0 .5em .12em 0; font-size: max(11px, .74em); letter-spacing: .02em; white-space: nowrap; }
+.rh-tower__count { display: flex; align-items: flex-end; }
+.rh-tower__lapn { font-size: 2.6em; }
+.rh-tower__lapof { font-size: 1.6em; margin-left: .06em; color: var(--dim); }
+.rh-tower__bars { position: absolute; left: 1.15em; right: 1.2em; bottom: .66em; display: flex; gap: .22em; height: .3em; }
+.rh-tower__bar { position: relative; flex: 1; overflow: hidden; background: rgba(246, 242, 233, .2); transform: skewX(calc(-1 * var(--cut))); }
+.rh-tower__fill { position: absolute; inset: 0; background: var(--white); transform-origin: 0 50%; transform: scaleX(0); }
+.rh-tower__smash { flex: none; min-width: 0; }
+.rh-tower.is-alone { width: auto; }
+.rh-tower.is-alone .rh-tower__lap:not(.rh-tower__smash) { flex: none; min-width: 8.4em; }
+
+/* Standings: one row per car, placed with a transform. */
+.rh-tower__list { position: relative; margin-top: .44em; height: 0; }
+.rh-row {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; width: 15em; height: 1.8em; isolation: isolate; opacity: 0;
+  transition: transform 300ms var(--out), opacity 150ms linear; will-change: transform;
+}
+.rh-row.is-shown { opacity: 1; transition: transform 300ms var(--out), opacity 180ms linear; }
+.rh-row::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass-l); transform: skewX(calc(-1 * var(--cut))); transform-origin: 0 100%; }
+.rh-row.is-me { color: var(--ink); }
+.rh-row.is-me::before { background: var(--white); }
+.rh-row__posbox { flex: none; display: flex; justify-content: flex-end; width: 1.72em; }
+.rh-row__pos { font-size: 1.34em; }
+.rh-row__chip { flex: none; width: .26em; height: 1.06em; margin: 0 .56em 0 .58em; background: color-mix(in srgb, var(--c, #888) 78%, #fff); transform: skewX(calc(-1 * var(--cut))); }
+.rh-row__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 max(11px, .98em)/1.2 var(--text, Geist), sans-serif; }
+.rh-row__gap { flex: none; margin: 0 .9em 0 .5em; font-size: 1.24em; color: rgba(246, 242, 233, .8); }
+.rh-row__laps { display: none; flex: none; margin: 0 .95em 0 .5em; font: 600 max(11px, .78em)/1 var(--text, Geist), sans-serif; color: var(--dim); }
+.rh-row.is-lapped .rh-row__gap { display: none; }
+.rh-row.is-lapped .rh-row__laps { display: block; }
+/* Finished: a small chequered flag where the gap was. */
+.rh-row__flag {
+  display: none; flex: none; width: 1.3em; height: .9em; margin: 0 .95em 0 .5em; transform: skewX(calc(-1 * var(--cut)));
+  background: repeating-conic-gradient(#f6f2e9 0 25%, #16171b 0 50%) 0 0 / .45em .45em; box-shadow: 0 0 0 1px rgba(246, 242, 233, .4);
+}
+.rh-row.is-done .rh-row__gap, .rh-row.is-done .rh-row__laps { display: none; }
+.rh-row.is-done .rh-row__flag { display: block; }
+/* Gained or lost a place: an arrow outside the row for a moment. */
+.rh-row__move { position: absolute; left: calc(100% + .5em); top: 50%; width: .7em; height: .56em; margin-top: -.28em; opacity: 0; transition: opacity 150ms linear; }
+.rh-row.is-gain .rh-row__move { opacity: 1; background: var(--gain); clip-path: polygon(50% 0, 100% 100%, 0 100%); transition-duration: 180ms; }
+.rh-row.is-loss .rh-row__move { opacity: 1; background: var(--loss); clip-path: polygon(0 0, 100% 0, 50% 100%); transition-duration: 180ms; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-row, .rh-row.is-shown, .rh-row__move { transition: none; }
+}

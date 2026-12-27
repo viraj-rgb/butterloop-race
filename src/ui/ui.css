@@ -1,0 +1,273 @@
+/*
+ * Dragon Pass interface. Motorsport print: bone paper sheets that hug the left edge,
+ * ink type, one flat accent per place, condensed display type and big numerals.
+ * The race display is solid ink plates, readable over bright desert and dark docks.
+ */
+
+@font-face {
+  font-family: 'Big Shoulders';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/big-shoulders-latin-var.woff2') format('woff2-variations'), url('/fonts/big-shoulders-latin-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-latin-var.woff2') format('woff2-variations'), url('/fonts/geist-latin-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-mono-latin-var.woff2') format('woff2-variations'), url('/fonts/geist-mono-latin-var.woff2') format('woff2');
+}
+
+/* Racing is done with keys, a pad or thumbs, so the pointer stays out of the picture. The card that asks to turn a phone keeps it. */
+.dp-racing, .dp-racing :not(.dp-portrait, .dp-portrait *) { cursor: none !important; }
+.dp-racing .dp-portrait { cursor: auto; }
+
+.dp-ui {
+  /* Paper and ink. */
+  --bone: #ede7db;
+  --bone-2: #e1d9c9;
+  --bone-3: #cfc4b0;
+  --ink: #15130f;
+  --ink-2: #2b2721;
+  --ink-3: #575045;
+  --rule: rgba(21, 19, 15, 0.16);
+  --rule-2: rgba(21, 19, 15, 0.32);
+  /* Race display. */
+  --plate: rgba(15, 14, 12, 0.9);
+  --plate-2: rgba(15, 14, 12, 0.72);
+  --white: #f6f2e9;
+  --white-2: rgba(246, 242, 233, 0.74);
+  --good: #5ad98d;
+  --bad: #ff5f48;
+  --gold: #e8b23a;
+  --silver: #b9bcbf;
+  --bronze: #c27a45;
+  /* Accent, set per place below. `--on-acc` is text on the accent, `--acc-ink` is the accent as text on paper. */
+  --acc: #c8261b;
+  --on-acc: #fff7ee;
+  --acc-ink: #a51e14;
+  --acc-2: #15130f;
+
+  --display: 'Big Shoulders', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --text: 'Geist', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --sl: env(safe-area-inset-left, 0px);
+  --sr: env(safe-area-inset-right, 0px);
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+  --pad: clamp(14px, 2.4vw, 46px);
+  --sheet-w: clamp(330px, 33vw, 620px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --snap: cubic-bezier(0.3, 0, 0, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* One accent per place. Cards carry their own data-place, so a rail shows every tint at once. */
+[data-place='dragon'] { --acc: #c8261b; --on-acc: #fff7ee; --acc-ink: #a51e14; --acc-2: #15130f; }
+[data-place='docks'] { --acc: #00b4cc; --on-acc: #0b1214; --acc-ink: #006a7a; --acc-2: #e0157a; }
+[data-place='ring'] { --acc: #d40500; --on-acc: #ffffff; --acc-ink: #b30400; --acc-2: #f6f2e9; }
+[data-place='mesa'] { --acc: #d08a1e; --on-acc: #15130f; --acc-ink: #8a5508; --acc-2: #7a2e12; }
+[data-place='arena'] { --acc: #f2a30f; --on-acc: #15130f; --acc-ink: #8c5a00; --acc-2: #15130f; }
+[data-place='strip'] { --acc: #1f9d55; --on-acc: #f7fff9; --acc-ink: #146a39; --acc-2: #f2a30f; }
+
+.dp-ui *, .dp-ui *::before, .dp-ui *::after { box-sizing: border-box; }
+.dp-ui [hidden] { display: none !important; }
+.dp-ui :where(button) { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; text-align: inherit; border-radius: 0; }
+.dp-ui :where(a) { color: inherit; }
+.dp-ui :where(h1, h2, h3, p, dl, dd, ol, ul, figure) { margin: 0; padding: 0; }
+.dp-ui :where(ol, ul) { list-style: none; }
+.dp-ui kbd { font-family: var(--mono); }
+.dp-ui .dp-f { outline: none; }
+
+/* Screens -------------------------------------------------------------------- */
+
+.dp-screen {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+.dp-screen--race { pointer-events: none; }
+
+/* The sheet: a printed column against the left edge. */
+.dp-sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sheet-w);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--pad) * 0.7 + var(--st)) calc(var(--pad) * 0.9) calc(var(--pad) * 0.7 + var(--sb)) calc(var(--pad) + var(--sl));
+  background: var(--bone);
+  color: var(--ink);
+  box-shadow: 10px 0 0 var(--acc), 0 0 60px rgba(0, 0, 0, 0.25);
+  animation: dp-sheet-in 0.34s var(--snap) both;
+}
+.dp-sheet--wide { width: min(980px, calc(100vw - 14vw)); }
+.dp-sheet--form { width: clamp(360px, 44vw, 700px); }
+@keyframes dp-sheet-in { from { transform: translate3d(-36px, 0, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.dp-sheet__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-2) transparent;
+  margin-right: calc(var(--pad) * -0.4);
+  padding-right: calc(var(--pad) * 0.4);
+}
+.dp-sheet__foot { flex: none; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 16px; margin-top: auto; border-top: 2px solid var(--ink); }
+
+/* Masthead: the mark, the name and where you are. */
+.dp-mast { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; margin-bottom: clamp(10px, 2.4vh, 26px); border-bottom: 2px solid var(--ink); font: 600 14px/1 var(--text); }
+.dp-mast__brand { display: inline-flex; align-items: center; gap: 8px; font: 800 18px/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+.dp-mast__sec { color: var(--ink-3); }
+.dp-markgl { width: 26px; height: auto; fill: var(--acc); flex: none; }
+
+.dp-h { font: 900 clamp(40px, min(4.6vw, 8vh), 92px)/0.88 var(--display); text-transform: uppercase; letter-spacing: -0.005em; margin-bottom: clamp(8px, 1.6vh, 18px); text-wrap: balance; }
+.dp-lede { font: 450 clamp(15px, 1vw, 18px)/1.45 var(--text); color: var(--ink-2); max-width: 46ch; margin-bottom: 14px; }
+.dp-cap { font: 600 13px/1.2 var(--text); color: var(--ink-3); }
+.dp-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Buttons --------------------------------------------------------------------- */
+
+.dp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  font: 800 20px/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  transition: transform 0.14s var(--ease), background-color 0.14s, color 0.14s;
+}
+.dp-btn:focus, .dp-btn:hover { background: var(--ink); color: var(--bone); }
+.dp-btn:active { transform: translate3d(0, 2px, 0); }
+.dp-btn--go { background: var(--acc); color: var(--on-acc); box-shadow: none; }
+.dp-btn--go:focus, .dp-btn--go:hover { background: var(--ink); color: var(--bone); box-shadow: inset 0 0 0 3px var(--acc); }
+.dp-btn--start { min-height: 64px; font-size: 28px; padding: 0 34px; flex: 1 1 auto; }
+.dp-btn--start::after { content: ''; width: 0.62em; height: 0.62em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.dp-btn--quiet { box-shadow: inset 0 0 0 1px var(--rule-2); }
+.dp-btn--danger { background: #b3170c; color: #fff; box-shadow: none; }
+.dp-btn--danger:focus, .dp-btn--danger:hover { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 3px #b3170c; }
+.dp-link { font: 600 14px/1 var(--text); text-underline-offset: 3px; }
+.dp-link:focus, .dp-link:hover { color: var(--acc-ink); text-decoration-thickness: 2px; }
+.dp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+/* Key hints, bottom right, for keyboard and pad. */
+.dp-footer {
+  position: absolute;
+  right: calc(var(--pad) + var(--sr));
+  bottom: calc(var(--pad) * 0.6 + var(--sb));
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+.dp-hint { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; background: var(--plate); color: var(--white); font: 500 14px/1 var(--text); }
+.dp-hint kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; background: var(--white); color: var(--ink); font: 600 13px/1 var(--mono); }
+.dp-ui[data-screen='play'] .dp-footer, .dp-ui[data-screen='garage'] .dp-footer { bottom: auto; top: calc(var(--pad) * 0.6 + var(--st)); }
+
+/* Notices: a plain message over any screen, top right, clear of the sheet. */
+.dp-notice {
+  position: absolute;
+  right: calc(var(--pad) + var(--sr));
+  top: calc(var(--pad) * 0.6 + var(--st) + 52px);
+  z-index: 3;
+  max-width: min(440px, calc(100vw - var(--sheet-w) - var(--pad) * 2 - 20px));
+  padding: 14px 18px 14px 20px;
+  background: var(--ink);
+  color: var(--bone);
+  font: 550 16px/1.4 var(--text);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  animation: dp-notice-in 0.3s var(--snap) both;
+  pointer-events: none;
+}
+.dp-notice::before { content: ''; display: inline-block; width: 22px; height: 13px; margin-right: 10px; vertical-align: -1px; background: var(--acc); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
+@keyframes dp-notice-in { from { opacity: 0; transform: translate3d(0, -10px, 0); } to { opacity: 1; transform: none; } }
+@media (orientation: portrait) { .dp-notice { left: calc(var(--pad) + var(--sl)); max-width: none; } }
+
+/* Portrait phone notice -------------------------------------------------------- */
+
+.dp-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 14px;
+  padding: 32px;
+  background: var(--bone);
+  color: var(--ink);
+  pointer-events: auto;
+}
+.dp-portrait p { font-size: 18px; max-width: 28ch; }
+.dp-portrait__icon { width: 72px; height: 72px; fill: none; stroke: var(--ink); stroke-width: 3; }
+
+/* Motion preferences ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-ui *, .dp-ui *::before, .dp-ui *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Short screens tighten the sheet. */
+@media (max-height: 520px) {
+  .dp-ui { --pad: 14px; --sheet-w: min(46vw, 400px); }
+  .dp-mast { margin-bottom: 8px; padding-bottom: 6px; font-size: 12px; }
+  .dp-mast__brand { font-size: 15px; }
+  .dp-markgl { width: 20px; }
+  .dp-h { font-size: clamp(28px, 8vh, 40px); margin-bottom: 6px; }
+  .dp-lede { font-size: 14px; margin-bottom: 8px; }
+  .dp-btn { min-height: 44px; font-size: 18px; padding: 0 16px; }
+  .dp-btn--start { min-height: 48px; font-size: 22px; }
+  .dp-sheet__foot { padding-top: 8px; gap: 8px; }
+  .dp-sheet--form { width: min(64vw, 560px); }
+  .dp-sheet--wide { width: min(80vw, 760px); }
+  .dp-footer { display: none; }
+}
+
+/* Portrait: the sheet becomes a bottom sheet and the car sits above it. */
+@media (orientation: portrait) {
+  .dp-ui { --sheet-w: 100%; }
+  .dp-sheet, .dp-sheet--wide, .dp-sheet--form { width: 100%; top: auto; max-height: 64vh; box-shadow: 0 -10px 0 var(--acc), 0 0 60px rgba(0, 0, 0, 0.25); padding-left: calc(var(--pad) + var(--sl)); animation-name: dp-sheet-up; }
+  .dp-sheet--wide, .dp-sheet--form { max-height: 82vh; }
+  @keyframes dp-sheet-up { from { transform: translate3d(0, 36px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+}

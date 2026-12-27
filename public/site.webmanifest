@@ -1,0 +1,14 @@
+{
+  "name": "Dragon Pass",
+  "short_name": "Dragon Pass",
+  "description": "Twenty-three cars, six places, eight ways to race.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#15130f",
+  "theme_color": "#15130f",
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.wrangler/
+.dev.vars*
+.env*
+og-picture.jpg
+# Working notes and tool caches stay on this computer.
+.impeccable/
+DESIGN-UPDATE-*.md

@@ -1,0 +1,221 @@
+/* Event setup and garage: the sheet on the left, picture rails along the bottom, the car in between. */
+
+.dp-sheet--play { padding-bottom: calc(var(--pad) * 0.6 + var(--sb)); }
+
+/* Steps: a numbered strip, like the index of a race programme. */
+.dp-steps { display: flex; gap: 3px; margin-bottom: clamp(10px, 2.2vh, 24px); }
+.dp-steps li { flex: 1 1 0; }
+.dp-steps__btn { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 10px; background: var(--bone-2); color: var(--ink-3); font: 800 16px/1 var(--display); text-transform: uppercase; letter-spacing: 0.05em; }
+.dp-steps__n { font: 600 12px/1 var(--mono); }
+.dp-steps .is-done .dp-steps__btn { background: var(--ink); color: var(--bone); }
+.dp-steps .is-done .dp-steps__btn:hover { background: var(--acc); color: var(--on-acc); }
+.dp-steps .is-now .dp-steps__btn { background: var(--acc); color: var(--on-acc); cursor: default; }
+.dp-steps__btn:disabled { cursor: default; }
+
+/* Heading: a big index numeral beside the question and the name. */
+.dp-play__head { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 14px; margin-bottom: 6px; }
+.dp-play__num { font: 900 clamp(64px, min(7vw, 12vh), 150px)/0.74 var(--display); color: var(--acc-ink); letter-spacing: -0.03em; }
+.dp-play__num:empty { display: none; }
+.dp-play__ask { font: 600 14px/1.2 var(--text); color: var(--ink-3); margin-bottom: 6px; }
+.dp-play__name { margin-bottom: 0; font-size: clamp(38px, min(3.9vw, 7.4vh), 82px); }
+.dp-sheet--play .dp-sheet__body { padding-top: 12px; }
+.dp-play__foot { flex-wrap: nowrap; }
+.dp-play__foot .dp-btn--go { flex: 1 1 auto; }
+
+/* Only the current step's pane and rail show. */
+.dp-pane { display: none; animation: dp-pane-in 0.26s var(--snap) both; }
+.dp-screen--play[data-step='mode'] .dp-pane:nth-child(1),
+.dp-screen--play[data-step='place'] .dp-pane:nth-child(2),
+.dp-screen--play[data-step='car'] .dp-pane:nth-child(3),
+.dp-screen--play[data-step='race'] .dp-pane:nth-child(4),
+.dp-screen--garage .dp-pane { display: block; }
+@keyframes dp-pane-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+.dp-goal { font: 800 clamp(20px, 1.5vw, 26px)/1.05 var(--display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--acc-ink); padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.dp-record { font: 550 14px/1.4 var(--text); color: var(--ink-2); padding-top: 10px; }
+
+/* Specs: two-column label and value lines. */
+.dp-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; margin: 4px 0 12px; }
+.dp-specs--wide { grid-template-columns: 1fr; }
+.dp-spec { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--rule); font: 500 14px/1.3 var(--text); }
+.dp-specs:not(.dp-specs--wide) .dp-spec { grid-template-columns: 1fr; gap: 0; }
+.dp-spec dt { color: var(--ink-3); font-weight: 550; }
+.dp-spec dd { font-weight: 650; }
+
+/* Car sheet ----------------------------------------------------------------------- */
+
+.dp-car__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.dp-car__class { padding: 4px 8px 3px; background: var(--ink); color: var(--bone); font: 800 14px/1 var(--display); text-transform: uppercase; letter-spacing: 0.06em; }
+.dp-car__kind { font: 650 15px/1.2 var(--text); color: var(--acc-ink); }
+.dp-car__blurb { font: 450 15px/1.45 var(--text); color: var(--ink-2); margin-bottom: 12px; max-width: 44ch; }
+.dp-stats { display: grid; gap: 5px; margin-bottom: 10px; }
+.dp-stat { display: grid; grid-template-columns: 6.4em 1fr 2ch; align-items: center; gap: 10px; font: 600 13px/1 var(--text); }
+.dp-stat__track { position: relative; height: 10px; background: var(--bone-3); overflow: hidden;
+  /* Ten notches, printed. */
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%); }
+.dp-stat__fill { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(0); transition: transform 0.36s var(--snap); }
+.dp-stat__val { font: 600 13px/1 var(--mono); text-align: right; }
+.dp-swatches { margin-top: 4px; }
+.dp-swatches__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.dp-swatches__k { font: 800 18px/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+.dp-swatches__name { font: 600 14px/1 var(--mono); }
+.dp-swatches__row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.dp-swatch { position: relative; aspect-ratio: 1; min-height: 34px; box-shadow: inset 0 0 0 1px var(--rule-2); transition: transform 0.12s var(--ease); }
+.dp-swatch__chip { position: absolute; inset: 5px; background: linear-gradient(135deg, var(--body) 0 62%, var(--accent) 62% 100%); }
+.dp-swatch[aria-pressed='true'] { box-shadow: inset 0 0 0 3px var(--ink); }
+.dp-swatch[aria-pressed='true']::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 5px; margin-left: -5px; background: var(--ink); }
+.dp-swatch:focus, .dp-swatch:hover { transform: translate3d(0, -3px, 0); box-shadow: inset 0 0 0 3px var(--acc); }
+
+/* Race step: the ticket and the options. */
+.dp-ticket { display: grid; margin-bottom: 12px; border-top: 2px solid var(--ink); }
+.dp-ticket__row { display: grid; grid-template-columns: 5em 1fr auto; align-items: center; gap: 10px; min-height: 46px; padding: 0 8px 0 0; border-bottom: 1px solid var(--rule); font: 500 15px/1.2 var(--text); text-align: left; width: 100%; }
+.dp-ticket__k { color: var(--ink-3); font-weight: 600; }
+.dp-ticket__v { font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; }
+.dp-ticket__edit { font: 600 13px/1 var(--text); color: var(--acc-ink); }
+button.dp-ticket__row:focus, button.dp-ticket__row:hover { background: var(--ink); color: var(--bone); padding-left: 8px; }
+button.dp-ticket__row:focus .dp-ticket__k, button.dp-ticket__row:focus .dp-ticket__edit { color: var(--bone-3); }
+.dp-rows .dp-row:last-child { border-bottom: 0; }
+.dp-rows .dp-f { scroll-margin-block: 24px; }
+.dp-row__note--grip { max-width: 24ch; min-height: 2.6em; }
+@media (max-height: 800px) {
+  .dp-rows .dp-row { min-height: 45px; padding: 3px 0; }
+  .dp-pane .dp-ticket__row { min-height: 40px; }
+}
+
+/* Rails ----------------------------------------------------------------------------- */
+
+.dp-play__rails {
+  position: absolute;
+  left: calc(var(--sheet-w) + 10px + var(--pad) * 0.8);
+  right: 0;
+  bottom: calc(var(--pad) * 0.8 + var(--sb));
+  pointer-events: none;
+}
+.dp-rail { display: none; }
+.dp-screen--play[data-step='mode'] .dp-rail:nth-child(1),
+.dp-screen--play[data-step='place'] .dp-rail:nth-child(2),
+.dp-screen--play[data-step='car'] .dp-rail:nth-child(3),
+.dp-screen--garage .dp-rail { display: block; }
+.dp-rail__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(108px, calc((100% - var(--pad) * 0.4 - (var(--n, 5) - 1) * 8px) / var(--n, 5)), 250px);
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px calc(var(--pad) + var(--sr)) 6px 4px;
+  scroll-padding: 0 calc(var(--pad) + var(--sr));
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.dp-rail__list::-webkit-scrollbar { display: none; }
+@media (min-width: 900px) and (max-width: 1500px) {
+  .dp-rail__list { grid-auto-columns: clamp(70px, calc((100% - var(--pad) * 0.4 - (var(--n, 5) - 1) * 8px) / var(--n, 5)), 250px); }
+  .dp-card__cap { font-size: 16px; padding: 8px 6px; }
+  .dp-rail .dp-card.is-chosen::after { top: 5px; right: 5px; padding: 3px 4px; font-size: 10px; }
+}
+
+/* Classes of car, on the rail. */
+.dp-tabs--cars { flex-wrap: nowrap; margin: 0; padding: 0 calc(var(--pad) + var(--sr)) 0 4px; pointer-events: auto; width: fit-content; max-width: 100%; }
+.dp-tabs--cars[hidden] { display: none; }
+.dp-tabs--cars .dp-tab { background: var(--bone); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24); }
+.dp-tabs--cars .dp-tab__n { color: var(--ink-3); }
+.dp-tabs--cars .dp-tab[aria-pressed='true'] { background: var(--acc); color: var(--on-acc); }
+.dp-tabs--cars .dp-tab[aria-pressed='true'] .dp-tab__n { color: inherit; }
+.dp-tabs--cars .dp-tab:focus, .dp-tabs--cars .dp-tab:hover { background: var(--ink); color: var(--bone); }
+.dp-tabs--cars .dp-tab[aria-pressed='true']:is(:focus, :hover) { background: var(--acc); color: var(--on-acc); }
+.dp-nav .dp-tabs--cars .dp-tab[aria-pressed='true']:focus { box-shadow: inset 0 0 0 3px var(--ink); }
+.dp-tabs--cars .dp-tab:focus .dp-tab__n, .dp-tabs--cars .dp-tab:hover .dp-tab__n { color: inherit; }
+
+.dp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bone);
+  color: var(--ink);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.16s var(--snap), box-shadow 0.16s;
+  animation: dp-card-in 0.36s var(--snap) backwards;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+.dp-card__cap { display: block; flex: 1; min-height: calc(2em + 16px); padding: 8px 10px; border-top: 4px solid var(--acc); font: 800 18px/1 var(--display); }
+.dp-card__num { position: absolute; left: 0; top: 0; padding: 5px 8px 4px; background: var(--ink); color: var(--bone); font: 900 22px/0.9 var(--display); }
+.dp-card__title { display: block; text-transform: uppercase; letter-spacing: 0.02em; text-wrap: balance; }
+.dp-card__sub { display: none; }
+.dp-card:focus, .dp-card:hover, .dp-card.is-preview { transform: translate3d(0, -8px, 0); }
+.dp-card.is-chosen::after { content: 'Chosen'; position: absolute; top: 8px; right: 8px; padding: 4px 7px; background: var(--ink); color: var(--bone); font: 700 11px/1 var(--text); }
+@keyframes dp-card-in { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+
+/* Pictures and their drawn fallbacks ------------------------------------------------------ */
+
+.dp-pic { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bone-2); }
+.dp-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
+.dp-pic.is-ready img { opacity: 1; }
+.dp-pic--cars img { object-fit: contain; }
+.dp-pic__fb { position: absolute; inset: 0; display: grid; }
+.dp-pic.is-ready .dp-pic__fb { visibility: hidden; }
+.dp-fb { position: relative; display: grid; align-content: end; padding: 8%; overflow: hidden; }
+.dp-fb--map { background: var(--acc); color: var(--on-acc); }
+.dp-fb--map::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: 58%; width: 12%; background: var(--acc-2); transform: skewX(-24deg); }
+.dp-fb--map::after { content: ''; position: absolute; top: -20%; bottom: -20%; left: 74%; width: 4%; background: var(--on-acc); opacity: 0.85; transform: skewX(-24deg); }
+.dp-fb__num { position: relative; z-index: 1; font: 900 clamp(30px, 3vw, 90px)/0.8 var(--display); }
+.dp-fb__word { position: relative; z-index: 1; font: 800 clamp(13px, 1vw, 20px)/1 var(--display); text-transform: uppercase; letter-spacing: 0.06em; }
+.dp-fb--mode { background: var(--ink); color: var(--bone); place-items: center; padding: 6%; }
+.dp-fb--mode::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: repeating-linear-gradient(90deg, var(--bone) 0 8%, transparent 8% 16%); opacity: 0.16; }
+.dp-glyph { width: 46%; height: auto; fill: none; stroke: var(--bone); stroke-width: 3.2; stroke-linecap: square; }
+.dp-pic--cars .dp-pic__fb { padding: 10% 8% 8%; }
+.dp-elev { width: 100%; height: 100%; }
+.dp-elev__body { fill: var(--bone-3); stroke: var(--ink); stroke-width: 0.05; stroke-linejoin: miter; }
+.dp-elev__ground { stroke: var(--ink); stroke-width: 0.04; }
+.dp-elev__wheels circle { fill: var(--ink); }
+.dp-elev__wheels circle:nth-child(2n) { fill: var(--bone-3); }
+
+/* On cards the caption already names the place, so the fallback is colour only. */
+.dp-card .dp-fb__num, .dp-card .dp-fb__word { display: none; }
+/* Full-screen loading fallback: the number sits top right, clear of the panel. */
+.dp-load__pic .dp-fb { align-content: start; justify-items: end; padding: calc(var(--pad) * 1.6 + var(--st)) calc(var(--pad) + var(--sr)); }
+.dp-load__pic .dp-fb__num { font-size: clamp(90px, 16vw, 300px); }
+.dp-load__pic .dp-fb__word { display: none; }
+
+/* Short screens ------------------------------------------------------------------------- */
+
+@media (max-height: 520px) {
+  .dp-steps { margin-bottom: 6px; }
+  .dp-steps__btn { min-height: 26px; font-size: 13px; padding: 0 6px; gap: 5px; }
+  .dp-play__num { font-size: clamp(40px, 13vh, 60px); }
+  .dp-play__ask { font-size: 12px; margin-bottom: 3px; }
+  .dp-play__name { font-size: clamp(26px, 8.4vh, 38px); }
+  .dp-sheet--play .dp-sheet__body { padding-top: 6px; }
+  .dp-goal { font-size: 17px; padding-bottom: 6px; margin-bottom: 8px; }
+  .dp-car__blurb, .dp-pane > .dp-lede { display: none; }
+  .dp-spec { padding: 4px 0; font-size: 13px; }
+  .dp-stat { font-size: 12px; }
+  .dp-stat__track { height: 8px; }
+  .dp-swatch { min-height: 26px; }
+  .dp-ticket__row { min-height: 38px; }
+  .dp-ticket__v { font-size: 18px; }
+  .dp-rail__list { grid-auto-columns: clamp(118px, calc((100% - 14px - (var(--n, 5) - 1) * 6px) / var(--n, 5)), 160px); gap: 6px; padding-top: 12px; }
+  .dp-card__cap { padding: 5px 7px; border-top-width: 3px; font-size: 14px; min-height: calc(2em + 10px); }
+  .dp-card__num { font-size: 16px; padding: 4px 6px 3px; }
+  .dp-card.is-chosen::after { top: 5px; right: 5px; padding: 3px 5px; font-size: 10px; }
+  .dp-car__class { font-size: 12px; padding: 3px 6px 2px; }
+  /* On a phone the classes stand along the top, and the car has the room in between. */
+  .dp-tabs--cars { position: fixed; top: calc(10px + var(--st)); }
+  .dp-tabs--cars { gap: 3px; }
+  .dp-tabs--cars .dp-tab { min-height: 40px; padding: 0 clamp(4px, 1vw, 10px); font-size: clamp(14px, 2vw, 17px); }
+  .dp-tabs--cars .dp-tab__n { display: none; }
+}
+
+/* Portrait: rails sit just above the bottom sheet. */
+@media (orientation: portrait) {
+  .dp-sheet--play { height: 56vh; max-height: 56vh; }
+  .dp-play__rails { left: 0; bottom: calc(56vh + 14px); }
+  /* The finishes are what the garage is for: above the numbers, not below the fold. */
+  .dp-car { display: flex; flex-direction: column; }
+  .dp-car > * { order: 2; }
+  .dp-car > .dp-car__head { order: 0; }
+  .dp-car > .dp-swatches { order: 1; margin-bottom: 12px; }
+  .dp-rail__list { padding-left: calc(var(--pad) + var(--sl)); grid-auto-columns: clamp(140px, 30vw, 230px); }
+  .dp-tabs--cars { position: fixed; top: calc(10px + var(--st)); left: 0; right: 0; max-width: 640px; margin: 0 auto; width: auto; padding: 0 calc(var(--pad) * 0.6 + var(--sr)) 0 calc(var(--pad) * 0.6 + var(--sl)); }
+  .dp-tabs--cars .dp-tab { flex: 1 1 auto; justify-content: center; min-height: 42px; padding: 0 6px; gap: 5px; }
+}
+@media (max-width: 430px) { .dp-tabs--cars .dp-tab { min-height: 44px; padding: 0 2px; font-size: 16px; } .dp-tabs--cars .dp-tab__n { display: none; } }

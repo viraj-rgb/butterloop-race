@@ -1,0 +1,28 @@
+/* Live difference, top middle: a signed number on a small plate over a bar centred on zero. Fades in and out. */
+.rh-delta {
+  display: flex; flex-direction: column; align-items: center; width: 20em; opacity: 0; transform: translate3d(0, -.4em, 0);
+  transition: opacity 150ms linear, transform 150ms var(--out);
+}
+.rh-delta[hidden] { display: none; }
+.rh-delta.is-on { opacity: 1; transform: none; transition-duration: 180ms; }
+
+.rh-delta__plate { position: relative; isolation: isolate; display: flex; justify-content: center; min-width: 6.6em; padding: .5em 1.1em .42em; color: var(--white); }
+.rh-delta__plate::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(11, 12, 15, .8); transform: skewX(calc(-1 * var(--cut))); }
+.rh-delta.is-gain .rh-delta__plate { color: var(--gain); }
+.rh-delta.is-loss .rh-delta__plate { color: var(--loss); }
+.rh-delta__num { font-size: 2.5em; }
+
+/* The bar: dark glass, a white zero, quiet marks at half a second, the fill growing out of the middle. */
+.rh-delta__track { position: relative; width: 20em; height: .46em; margin-top: .3em; background: rgba(11, 12, 15, .66); transform: skewX(calc(-1 * var(--cut))); }
+.rh-delta__fill { position: absolute; top: 0; bottom: 0; width: 50%; transform: scaleX(0); }
+.rh-delta__fill--ahead { right: 50%; background: var(--gain); transform-origin: 100% 50%; }
+.rh-delta__fill--behind { left: 50%; background: var(--loss); transform-origin: 0 50%; }
+.rh-delta__zero { position: absolute; left: 50%; top: -.22em; bottom: -.22em; width: 2px; margin-left: -1px; background: var(--white); }
+.rh-delta__tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(246, 242, 233, .3); }
+.rh-delta__tick--l { left: 25%; } .rh-delta__tick--r { left: 75%; }
+.rh-delta__cap { position: relative; isolation: isolate; margin-top: .42em; padding: .36em .9em .34em; color: rgba(246, 242, 233, .8); font-size: max(11px, .74em); white-space: nowrap; }
+.rh-delta__cap::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(11, 12, 15, .72); transform: skewX(calc(-1 * var(--cut))); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-delta, .rh-delta.is-on { transition: none; transform: none; }
+}

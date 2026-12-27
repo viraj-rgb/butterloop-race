@@ -1,0 +1,38 @@
+/* The start: the count and its ring in the upper middle, or the five lamps of a Grand Prix in a slim gantry. */
+.rh-start { position: absolute; inset: 0; }
+.rh-start[hidden] { display: none; }
+
+.rh-start__count {
+  position: absolute; left: 50%; top: 25%; width: 10.6em; height: 10.6em; margin: -5.3em 0 0 -5.3em; display: grid; place-items: center;
+  opacity: 0; visibility: hidden; transition: opacity .15s ease-in, visibility 0s .15s;
+}
+.rh-start__count.is-on { opacity: 1; visibility: visible; transition: opacity .18s var(--out); }
+.rh-start__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rh-start__word {
+  position: relative; display: block; padding-top: .05em; font: 800 6.9em/.8 var(--display, 'Big Shoulders'), 'Arial Narrow', sans-serif; color: var(--white);
+  transform-origin: 50% 55%; font-variant-numeric: tabular-nums;
+}
+.rh-start__count[data-kind='ready'] .rh-start__word { padding-top: 0; font: 750 1.75em/1 var(--text, Geist), sans-serif; letter-spacing: -.01em; color: rgba(246, 242, 233, .9); }
+.rh-start__count[data-kind='go'] .rh-start__word { font-size: 5.6em; color: var(--gain); }
+
+/* Grand Prix: five columns of two lamps under a beam. Lamps are drawn as glass with a hot core, not as flat dots. */
+.rh-gp { position: absolute; left: 50%; top: 18.5%; transform: translateX(-50%); display: none; }
+.rh-gp.is-on { display: block; }
+.rh-gp__beam { height: .5em; margin: 0 -1.2em; background: linear-gradient(#2a2c31, #121317); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); }
+.rh-gp__row { display: flex; gap: .62em; justify-content: center; }
+.rh-gp__col {
+  display: grid; gap: .38em; padding: .5em .46em .54em; background: linear-gradient(90deg, #0a0b0d, #17181c 50%, #0a0b0d);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 0 -.18em 0 rgba(0, 0, 0, .5);
+}
+.rh-gp__lamp {
+  display: block; width: 2.3em; height: 2.3em; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, rgba(255, 220, 210, .2) 0 9%, transparent 10% 100%), radial-gradient(circle, #3b0f0b 0, #250806 62%, #160403 100%);
+  box-shadow: inset 0 0 0 .13em #050506, inset 0 .3em .4em rgba(0, 0, 0, .55);
+}
+
+.rh-gp__col.is-lit .rh-gp__lamp {
+  background: radial-gradient(circle at 38% 33%, #fff6ee 0, #ffb09a 12%, #ff4a2c 34%, #e81a06 62%, #8f0b00 100%);
+  box-shadow: inset 0 0 0 .13em #3a0300;
+}
+
+@media (prefers-reduced-motion: reduce) { .rh-start__count, .rh-start__count.is-on { transition: none; } }

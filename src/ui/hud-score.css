@@ -1,0 +1,51 @@
+/* Score modes, top left: the score in a flag in the colour of the place, the way to the next medal, the battle table. */
+.rh-score { display: inline-grid; justify-items: start; gap: .5em; }
+.rh-score[hidden], .rh-score [hidden] { display: none; }
+.rh-score__flag::before, .rh-score__side::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(calc(-1 * var(--cut, 12deg))); }
+
+.rh-score__head { display: flex; align-items: center; }
+.rh-score__flag {
+  position: relative; isolation: isolate; display: flex; align-items: baseline; gap: .32em; height: 4.6em; padding: 0 1.25em 0 1em; box-sizing: border-box;
+  align-items: center; color: var(--on-acc, #fff);
+}
+.rh-score__flag::before { background: var(--acc, #d40500); }
+.rh-score__total { font-size: 3.3em; padding-top: .04em; }
+.rh-score__unit { align-self: flex-end; margin-bottom: 1.32em; font: 650 max(11px, .78em)/1 var(--text, Geist), sans-serif; opacity: .78; }
+.rh-score__side {
+  position: relative; isolation: isolate; display: grid; align-content: center; gap: .42em; height: 3.3em; margin-left: -.1em; padding: 0 1.5em 0 1.25em;
+  box-sizing: border-box; white-space: nowrap;
+}
+.rh-score__side::before { background: var(--glass-l, rgba(11, 12, 15, .8)); }
+.rh-score__cap { font-size: max(11px, .76em); }
+.rh-score__val { display: flex; align-items: baseline; min-height: .82em; }
+.rh-score__num { font-size: 1.55em; }
+.rh-score__word { font: 750 1.08em/.8 var(--text, Geist), sans-serif; }
+.rh-score__word:empty { display: none; }
+
+/* One segment per medal, tinted with its metal, filling from the one before. */
+.rh-score__medals { display: flex; gap: .24em; justify-self: stretch; padding: 0 .55em 0 .2em; }
+.rh-score__seg {
+  --metal: #d08a52; position: relative; flex: 1; height: .38em; overflow: hidden; transform: skewX(calc(-1 * var(--cut, 12deg)));
+  background: color-mix(in srgb, var(--metal) 24%, rgba(11, 12, 15, .7));
+}
+.rh-score__seg[data-medal='silver'] { --metal: #c9d0d8; }
+.rh-score__seg[data-medal='gold'] { --metal: #f2c448; }
+.rh-score__fill { position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: 0 50%; }
+.rh-score__seg.is-won .rh-score__fill { background: var(--metal); }
+
+/* Battle table, built like the standings: rows 1.8em high, the player's row light with dark text. */
+.rh-score__board { display: grid; gap: 2px; margin: .1em 0 0; padding: 0; list-style: none; }
+.rh-score__row {
+  display: grid; grid-template-columns: 1.9em .25em 1fr auto; align-items: center; width: 15em; height: 1.8em;
+  position: relative; isolation: isolate; color: var(--white);
+}
+.rh-score__row::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass-l); transform: skewX(calc(-1 * var(--cut))); transform-origin: 0 100%; }
+.rh-score__row[hidden] { display: none; }
+.rh-score__pos { justify-self: center; font: 800 1.12em/.8 var(--display, 'Big Shoulders'), 'Arial Narrow', sans-serif; padding-top: .06em; }
+.rh-score__bar { width: .25em; height: 1.05em; transform: skewX(calc(-1 * var(--cut))); }
+.rh-score__name { min-width: 0; padding-left: .6em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 max(11px, .84em)/1 var(--text, Geist), sans-serif; }
+.rh-score__pts { padding-right: .7em; font-size: 1.12em; }
+.rh-score__row.is-me { color: var(--ink); }
+.rh-score__row.is-me::before { background: var(--white); }
+/* The player's colour is the colour of the place, as everywhere else in the display. */
+.rh-score__row.is-me .rh-score__bar { background: var(--acc) !important; }

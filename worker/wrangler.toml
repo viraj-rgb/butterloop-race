@@ -1,0 +1,44 @@
+name = "butterloop-race-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+# Pages that may talk to this server. `npm run dev` replaces this with the local addresses.
+ALLOWED_ORIGINS = "https://race.butterloop.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "butterloop-race"
+# The live database, made on 2026-12-25 with `npx wrangler d1 create butterloop-race`. An id, not a secret.
+# The local copy used by `npm run dev` does not need it.
+database_id = "cdf2ba05-1a22-4467-931f-35f454207aaf"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+# The free plan only allows objects with SQLite storage.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+[[ratelimits]]
+name = "READ_LIMIT"
+namespace_id = "5296"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "WRITE_LIMIT"
+namespace_id = "5297"
+simple = { limit = 20, period = 60 }
+
+[observability]
+enabled = true
+
+# Only what the code itself writes down. The automatic entry for every request would hold the caller's address.
+[observability.logs]
+enabled = true
+invocation_logs = false

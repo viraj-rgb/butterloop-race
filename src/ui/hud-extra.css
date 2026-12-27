@@ -1,0 +1,24 @@
+/* The race display as a whole: key hints, frame rate, the paused look, and where the corners go on phones. */
+.dp-ui[data-screen='pause'] .rh { opacity: .3; }
+
+.rh-hints { left: 50%; bottom: var(--hb); transform: translateX(-50%); display: flex; gap: 1.3em; opacity: 0; transition: opacity .4s; }
+.rh-hints.is-on { opacity: 1; }
+.rh-hint { display: inline-flex; align-items: center; gap: .5em; font: 600 .86em/1 var(--text); white-space: nowrap; }
+.rh-hint kbd { display: inline-grid; place-items: center; min-width: 1.9em; height: 1.75em; padding: 0 .5em; background: rgba(11, 12, 15, .82); box-shadow: inset 0 0 0 1px rgba(246, 242, 233, .42); font: 600 .95em/1 var(--text); }
+.rh[data-mode='drag'] .rh-hints { bottom: calc(var(--hb) + 15.8em); }
+.rh-fps { left: 50%; bottom: calc(var(--hb) + 2.6em); transform: translateX(-50%); display: none; padding: .3em .6em; background: rgba(11, 12, 15, .72); font: 600 .8em/1 var(--text); font-variant-numeric: tabular-nums; }
+.rh-fps.is-on { display: block; }
+.rh[data-mode='drag'] .rh-fps { left: calc(var(--hl) + 3em); bottom: var(--hb); transform: none; }
+
+/* Touch: thumbs own the lower corners, the system buttons the top right one. */
+/* The map hangs under the standings there, or beside the scores where those are longer. */
+.dp-ui[data-device='touch'] .rh-bl { bottom: auto; top: calc(var(--ht) + 12em); }
+.dp-ui[data-device='touch'] .rh[data-rank='score'] .rh-bl { top: var(--ht); left: calc(var(--hl) + 17.5em); }
+.dp-ui[data-device='touch'] .rh-br { right: auto; left: 50%; transform: translateX(-50%); }
+.dp-ui[data-device='touch'] .rh-hints { display: none; }
+@media (orientation: portrait) {
+  .dp-ui[data-device='touch'] .rh-br { left: auto; right: var(--hr); transform: none; bottom: calc(var(--hb) + 225px); }
+  .dp-ui[data-device='touch'] :is(.rh, .rh[data-rank='score']) .rh-bl { top: auto; left: var(--hl); bottom: calc(var(--hb) + 225px); }
+}
+@media (max-height: 520px) { .dp-ui[data-device='touch'] .rh-br { font-size: .84em; } }
+@media (max-height: 520px) { .rh { --ht: max(1em, env(safe-area-inset-top)); --hb: max(.9em, env(safe-area-inset-bottom)); } }

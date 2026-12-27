@@ -1,0 +1,141 @@
+/* Moments: the lap card, call-outs, warnings and the fire sign. They live between 18% and 32% of the height, above the car ahead.
+   Every plate is dark glass slanted by the same 12 degrees; the text inside stays upright. */
+.rh-mo { position: absolute; inset: 0; }
+.rh-mo__slot { position: absolute; left: 50%; display: grid; justify-items: center; align-items: center; }
+.rh-mo__slot > * { grid-area: 1 / 1; }
+.rh-mo__slot--card { top: 24%; transform: translate(-50%, -50%); }
+.rh-mo__slot--line { top: 30%; transform: translate(-50%, 0); }
+/* The fire and the stuck hint matter more than a call-out in the same place. */
+.rh-mo__slot--line:has(.rh-fire.is-on, .rh-warn.is-on) .rh-call { visibility: hidden; }
+
+/* A slanted plate behind its content. */
+.rh-card::before, .rh-call::before, .rh-warn::before, .rh-fire::before, .rh-warn__mark::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(calc(-1 * var(--cut, 12deg)));
+}
+
+/* Lap card ------------------------------------------------------------------------------------------------ */
+.rh-card { --edge: var(--white); --pace: var(--white); position: relative; isolation: isolate; padding: .66em 2em .74em 2.1em; opacity: 0; white-space: nowrap; }
+.rh-card::before { background: linear-gradient(90deg, rgba(11, 12, 15, .9), rgba(11, 12, 15, .8)); box-shadow: inset 0 -1px 0 rgba(246, 242, 233, .1); }
+.rh-card__edge { position: absolute; top: 0; bottom: 0; left: 0; width: .3em; background: var(--edge); transform: skewX(calc(-1 * var(--cut, 12deg))); }
+.rh-card__edge--r { display: none; left: auto; right: 0; }
+.rh-card__body { display: grid; justify-items: start; }
+.rh-card__title { font: 650 max(11px, .86em)/1 var(--text, Geist), sans-serif; color: rgba(246, 242, 233, .82); letter-spacing: .01em; }
+/* Rows step along the slant, so the left edge of the text follows the edge of the plate. */
+.rh-card[data-shape='lap'] .rh-card__title { transform: translateX(.48em); }
+.rh-card[data-shape='lap'] .rh-card__chips { transform: translateX(-.36em); }
+.rh-card[data-shape='text'] .rh-card__title { transform: translateX(.2em); }
+.rh-card[data-shape='text'] .rh-card__sub { transform: translateX(-.12em); }
+.rh-card__main { display: flex; align-items: baseline; margin-top: .46em; }
+.rh-card__time { font-size: 2.75em; color: var(--white); }
+.rh-card__unit { margin-left: .4em; font: 600 max(11px, .86em)/1 var(--text, Geist), sans-serif; color: var(--dim); }
+.rh-card__unit:empty { display: none; }
+.rh-card__delta { margin-left: .42em; font-size: 1.6em; color: var(--pace); }
+.rh-card__chips { display: flex; gap: .32em; margin-top: .62em; }
+.rh-card__chips[hidden] { display: none; }
+.rh-card__chip { --chip: rgba(246, 242, 233, .22); display: grid; justify-items: start; gap: .34em; width: 5.3em; }
+.rh-card__bar { justify-self: stretch; height: .3em; background: var(--chip); transform: skewX(calc(-1 * var(--cut, 12deg))); }
+.rh-card__ctime { padding-left: .08em; font-size: 1.08em; color: rgba(246, 242, 233, .78); }
+.rh-card__chip[data-pace='best'] { --chip: var(--best); }
+.rh-card__chip[data-pace='own'] { --chip: var(--own); }
+.rh-card__chip[data-pace='slow'] { --chip: var(--slow); }
+.rh-card__chip[data-pace='none'] .rh-card__ctime { color: var(--dim); }
+
+/* Pace colours the edge and the difference; the time itself stays white. */
+.rh-card[data-pace='best'] { --edge: var(--best); --pace: var(--best); }
+.rh-card[data-pace='own'] { --edge: var(--own); --pace: var(--own); }
+.rh-card[data-pace='slow'] { --edge: var(--slow); --pace: var(--slow); }
+
+/* The plain form, used by the drag strip: a short headline and one line under it. */
+.rh-card[data-shape='text'] .rh-card__main, .rh-card[data-shape='text'] .rh-card__chips, .rh-card[data-shape='lap'] .rh-card__sub { display: none; }
+.rh-card[data-shape='text'] { padding: .7em 2em .78em 2.1em; }
+.rh-card[data-shape='text'] .rh-card__title { font: 750 1.7em/1 var(--text, Geist), sans-serif; color: var(--white); letter-spacing: -.01em; }
+.rh-card__sub { margin-top: .42em; font: 600 max(11px, .92em)/1.1 var(--text, Geist), sans-serif; color: var(--dim); }
+.rh-card__sub:empty { display: none; }
+
+/* Final lap and finish carry a chequered edge; the finish is the same card, larger, with both edges. */
+.rh-card:is([data-kind='final'], [data-kind='finish']) .rh-card__edge {
+  width: .84em; background: repeating-conic-gradient(var(--white) 0 25%, var(--ink) 0 50%) 0 0 / .84em .84em;
+}
+.rh-card:is([data-kind='final'], [data-kind='finish']) { padding-left: 2.7em; }
+.rh-card[data-kind='finish'] { font-size: 1.2em; padding-right: 2.7em; }
+.rh-card[data-kind='finish'] .rh-card__edge--r { display: block; }
+.rh-card[data-kind='finish'] .rh-card__title { color: var(--white); }
+.rh-card[data-kind='red']::before { background: #c4130a; }
+.rh-card[data-kind='red'] { --edge: var(--white); }
+.rh-card[data-kind='red'] .rh-card__sub { color: rgba(255, 255, 255, .86); }
+
+/* Call-out --------------------------------------------------------------------------------------------- */
+.rh-call { --tick: var(--white); position: relative; isolation: isolate; display: flex; align-items: baseline; gap: .6em; padding: .5em 1.45em .52em 1.5em; opacity: 0; white-space: nowrap; }
+.rh-call::before { background: linear-gradient(90deg, rgba(11, 12, 15, .88), rgba(11, 12, 15, .78)); }
+.rh-call__tick { position: absolute; top: 0; bottom: 0; left: 0; width: .26em; background: var(--tick); transform: skewX(calc(-1 * var(--cut, 12deg))); }
+.rh-call__big { font: 750 1.28em/1 var(--text, Geist), sans-serif; color: var(--white); letter-spacing: -.005em; }
+.rh-call__big.is-num { font: 800 1.72em/.8 var(--display, 'Big Shoulders'), 'Arial Narrow', sans-serif; letter-spacing: .01em; }
+.rh-call__small { font: 600 max(11px, .84em)/1 var(--text, Geist), sans-serif; color: var(--dim); }
+.rh-call__small:empty { display: none; }
+.rh-call[data-kind='bank'] { --tick: var(--gain); }
+.rh-call[data-kind='bank'] .rh-call__big { color: var(--gain); }
+.rh-call[data-kind='lost'] { --tick: var(--loss); }
+.rh-call[data-kind='lost'] .rh-call__big { color: var(--loss); }
+
+/* Wrong way and stuck: a red plate that stays until it is over. ---------------------------------------- */
+.rh-warn {
+  position: relative; isolation: isolate; display: flex; align-items: center; color: #fff; white-space: nowrap;
+  opacity: 0; visibility: hidden; transform: translate3d(0, .4em, 0); transition: opacity .15s ease-in, transform .15s ease-in, visibility 0s .15s;
+}
+.rh-warn.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .18s var(--out), transform .18s var(--out); }
+.rh-warn[hidden] { display: none; }
+.rh-warn::before { background: #cf2416; }
+.rh-warn--wrong { gap: 1.15em; padding: 0 2.3em 0 0; }
+.rh-warn__mark { position: relative; isolation: isolate; display: grid; place-items: center; width: 4.3em; height: 4.1em; color: #ff5a47; }
+.rh-warn__mark::before { background: var(--ink); }
+.rh-warn__icon { width: 2.3em; height: 2.3em; }
+.rh-warn__words { display: grid; gap: .34em; }
+.rh-warn__big { font: 800 1.75em/.86 var(--text, Geist), sans-serif; letter-spacing: -.015em; }
+.rh-warn__small { font: 600 max(11px, .86em)/1 var(--text, Geist), sans-serif; color: rgba(255, 255, 255, .86); }
+.rh-warn--stuck { padding: .55em 1.5em .58em; }
+.rh-warn__line { font: 650 max(11px, 1.02em)/1 var(--text, Geist), sans-serif; }
+
+/* Dragon ahead: an amber plate with running chevrons on the side to keep to. -------------------------- */
+.rh-fire {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: .9em; padding: .46em 1.5em .5em; color: var(--ink); white-space: nowrap;
+  opacity: 0; visibility: hidden; transform: translate3d(0, .4em, 0); transition: opacity .15s ease-in, transform .15s ease-in, visibility 0s .15s;
+}
+.rh-fire.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .18s var(--out), transform .18s var(--out); }
+.rh-fire[hidden] { display: none; }
+.rh-fire::before { background: var(--amber); }
+.rh-fire__words { display: grid; justify-items: center; gap: .26em; }
+.rh-fire__small { font: 650 max(11px, .78em)/1 var(--text, Geist), sans-serif; color: rgba(11, 12, 15, .76); }
+.rh-fire__big { font: 800 1.42em/.9 var(--text, Geist), sans-serif; letter-spacing: -.01em; }
+.rh-fire__arrows { display: flex; transform: scaleX(-1); }
+.rh-fire__arrows i {
+  width: .74em; height: 1.5em; margin-left: -.16em; background: var(--ink);
+  clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 58% 50%); animation: rh-fire-run .6s linear infinite;
+}
+.rh-fire__arrows i:nth-child(2) { animation-delay: .12s; }
+.rh-fire__arrows i:nth-child(3) { animation-delay: .24s; }
+.rh-fire.is-right .rh-fire__arrows { transform: none; }
+.rh-fire:not(.is-right) .rh-fire__arrows:last-child, .rh-fire.is-right .rh-fire__arrows:first-child { display: none; }
+@keyframes rh-fire-run { 0%, 60%, 100% { opacity: .3; } 25% { opacity: 1; } }
+
+/* Short screens (phones held sideways): the card folds to one row with bare sector bars, so it fits the band above the car ahead. */
+@media (max-height: 520px) {
+  .rh-mo__slot--card { top: 25.5%; }
+  .rh-mo__slot--line { top: 34%; }
+  .rh-card { padding: .5em 1.5em .56em 1.6em; }
+  .rh-card[data-shape='lap'] .rh-card__body { grid-template-columns: auto auto; column-gap: .8em; align-items: baseline; }
+  .rh-card[data-shape='lap'] .rh-card__title { transform: none; }
+  .rh-card__main { margin-top: 0; }
+  .rh-card__time { font-size: 2.3em; }
+  .rh-card__delta { font-size: 1.4em; }
+  .rh-card__chips { grid-column: 1 / -1; justify-self: stretch; margin-top: .5em; }
+  .rh-card[data-shape='lap'] .rh-card__chips { transform: translateX(-.2em); }
+  .rh-card__chip { width: auto; flex: 1; }
+  .rh-card__ctime { display: none; }
+  .rh-card:is([data-kind='final'], [data-kind='finish']) { padding-left: 2.3em; }
+  .rh-card[data-kind='finish'] { font-size: 1.1em; padding-right: 2.3em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-fire__arrows i { animation: none; }
+  .rh-warn, .rh-warn.is-on, .rh-fire, .rh-fire.is-on { transition: none; transform: none; }
+}

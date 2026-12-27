@@ -1,0 +1,6 @@
+/* Course map, bottom left. The canvas reaches past its corner by its own padding (7% of its height, PAD in hud-map.ts),
+   so the drawn course itself sits on the corner and lines up with the parts above it. Course area: 15 x 11.5em, phones 11 x 8.5em. */
+.rh-map { display: block; width: 16.87em; height: 13.37em; margin: -.936em; }
+.rh-map.is-small { width: 12.38em; height: 9.88em; margin: -.692em; }
+@media (max-height: 519px) { .rh-map { width: 12.38em; height: 9.88em; margin: -.692em; } }
+.rh-map[hidden] { display: none; }
